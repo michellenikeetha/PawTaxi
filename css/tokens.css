@@ -1,0 +1,214 @@
+/* ============================================================================
+   PawTaxi — Design tokens
+   Palette drawn from the warm, treat-jar world of the brand: blush pink
+   backdrop, toasted biscuit tans, terracotta and deep coffee-brown.
+   ========================================================================= */
+
+:root {
+  /* --- Color --- */
+  --cream:        #FBF3EC;   /* page background — warm ivory, not stark white */
+  --blush:        #F5D9DE;   /* soft section backgrounds, cards */
+  --terracotta:   #D6684A;   /* primary CTA / energy accent */
+  --terracotta-dark: #B84F34;
+  --tan:          #BB8B5A;   /* secondary brand, icons, borders */
+  --coffee:       #74503C;   /* headlines, nav, deep brand color */
+  --espresso:     #3B2A20;   /* body text — warm near-black */
+  --mauve:        #988686;   /* muted neutral — dividers, placeholder text */
+  --pewter:       #EAEAF1;   /* cool neutral for admin/utility surfaces */
+  --white:        #FFFFFF;
+  --success:      #5B8A5A;
+  --success-bg:   #E4EEE1;
+  --danger:       #C1503B;
+  --danger-bg:    #F7E3DE;
+  --pending-bg:   #F4E3C9;
+  --pending-text: #8A5E22;
+
+  /* --- Type --- */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* --- Layout --- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 8px 24px -8px rgba(59, 42, 32, 0.18);
+  --shadow-card: 0 2px 10px -2px rgba(59, 42, 32, 0.12);
+  --max-width: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--coffee);
+  margin: 0 0 0.4em;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); font-weight: 500; }
+h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--terracotta-dark); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--tan);
+  font-weight: 700;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  text-decoration: none;
+}
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible {
+  outline: 3px solid var(--terracotta-dark);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover { background: var(--terracotta-dark); }
+.btn-primary:disabled { background: var(--mauve); cursor: not-allowed; box-shadow: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--coffee);
+  border: 1.5px solid var(--coffee);
+}
+.btn-ghost:hover { background: var(--coffee); color: var(--white); }
+
+.btn-sm { padding: 9px 18px; font-size: 0.85rem; }
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+}
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--coffee);
+  margin-bottom: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  padding: 12px 14px;
+  border: 1.5px solid #E5D6C8;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--espresso);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(214, 104, 74, 0.16);
+}
+textarea { resize: vertical; min-height: 80px; }
+
+.field { margin-bottom: 18px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .field-row { grid-template-columns: 1fr; } }
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.status-pending   { background: var(--pending-bg); color: var(--pending-text); }
+.status-confirmed { background: var(--success-bg); color: var(--success); }
+.status-declined,
+.status-cancelled { background: var(--danger-bg); color: var(--danger); }
+.status-completed { background: var(--pewter); color: var(--mauve); }
+
+/* --- Signature element: the paw trail --- a dashed path of paw prints that
+   visually traces the journey from pickup to drop-off. Reused as a section
+   divider and inside the booking form to connect the two address fields. */
+.paw-trail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 18px;
+  opacity: 0.75;
+}
+.paw-trail svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--tan); }
+.paw-trail .line {
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--tan) 0 6px, transparent 6px 12px);
+}
+
+.divider-paws {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin: 8px 0;
+  opacity: 0.5;
+}
+.divider-paws svg { width: 18px; height: 18px; color: var(--tan); transform: rotate(12deg); }
+.divider-paws svg:nth-child(2n) { transform: rotate(-10deg); }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--coffee); color: var(--white); padding: 10px 16px; z-index: 100;
+}
+.skip-link:focus { left: 16px; top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}

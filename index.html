@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PawTaxi — Book a ride for your pet</title>
+<meta name="description" content="Book a safe, on-time ride for your pet. Pick a slot, get a WhatsApp confirmation, and go." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 9.3c1 0 1.9-1.1 1.9-2.5S9.5 4.3 8.5 4.3s-1.9 1.1-1.9 2.5 .9 2.5 1.9 2.5zm7 0c1 0 1.9-1.1 1.9-2.5s-.9-2.5-1.9-2.5-1.9 1.1-1.9 2.5 .9 2.5 1.9 2.5zM4.8 13.2c.9 0 1.6-.9 1.6-2.1s-.7-2.1-1.6-2.1-1.6.9-1.6 2.1.7 2.1 1.6 2.1zm14.4 0c.9 0 1.6-.9 1.6-2.1s-.7-2.1-1.6-2.1-1.6.9-1.6 2.1.7 2.1 1.6 2.1zM12 12.6c-2.4 0-5.2 1.8-5.2 4.3 0 1.4 1.1 2.3 2.4 2.3.9 0 1.6-.4 2.8-.4s1.9.4 2.8.4c1.3 0 2.4-.9 2.4-2.3 0-2.5-2.8-4.3-5.2-4.3z"/></svg>
+      PawTaxi
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#fleet">Our vehicle</a>
+      <a href="status.html">Track a booking</a>
+      <a href="#book" class="btn btn-primary btn-sm">Book a ride</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="hero container" id="book">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Door-to-door pet transport</span>
+        <h1>Your pet's ride, on time, every time.</h1>
+        <p class="lede">
+          Book our carrier-ready, air-conditioned van in under a minute. We confirm on WhatsApp,
+          your driver shows up on the dot, and your pet travels calm and safe.
+        </p>
+        <div class="stat-row">
+          <div><span class="num">100%</span><span class="label">WhatsApp confirmed</span></div>
+          <div><span class="num">1</span><span class="label">trusted vehicle, vetted driver</span></div>
+          <div><span class="num">&lt;60s</span><span class="label">to book a slot</span></div>
+        </div>
+      </div>
+
+      <div class="booking-card card">
+        <span class="card-tab">Book a ride</span>
+        <form id="bookingForm">
+          <div class="field">
+            <label for="rideDate">Ride date</label>
+            <input type="date" id="rideDate" required />
+          </div>
+          <div class="field">
+            <label>Available times</label>
+            <div class="slot-grid" id="slotGrid">
+              <div class="slot-empty">Loading slots…</div>
+            </div>
+          </div>
+
+          <div id="pawTrailSlot" class="paw-trail" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 9.3c1 0 1.9-1.1 1.9-2.5S9.5 4.3 8.5 4.3s-1.9 1.1-1.9 2.5 .9 2.5 1.9 2.5zm7 0c1 0 1.9-1.1 1.9-2.5s-.9-2.5-1.9-2.5-1.9 1.1-1.9 2.5 .9 2.5 1.9 2.5zM4.8 13.2c.9 0 1.6-.9 1.6-2.1s-.7-2.1-1.6-2.1-1.6.9-1.6 2.1.7 2.1 1.6 2.1zm14.4 0c.9 0 1.6-.9 1.6-2.1s-.7-2.1-1.6-2.1-1.6.9-1.6 2.1.7 2.1 1.6 2.1zM12 12.6c-2.4 0-5.2 1.8-5.2 4.3 0 1.4 1.1 2.3 2.4 2.3.9 0 1.6-.4 2.8-.4s1.9.4 2.8.4c1.3 0 2.4-.9 2.4-2.3 0-2.5-2.8-4.3-5.2-4.3z"/></svg>
+            <span class="line"></span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 9.3c1 0 1.9-1.1 1.9-2.5S9.5 4.3 8.5 4.3s-1.9 1.1-1.9 2.5 .9 2.5 1.9 2.5zm7 0c1 0 1.9-1.1 1.9-2.5s-.9-2.5-1.9-2.5-1.9 1.1-1.9 2.5 .9 2.5 1.9 2.5zM4.8 13.2c.9 0 1.6-.9 1.6-2.1s-.7-2.1-1.6-2.1-1.6.9-1.6 2.1.7 2.1 1.6 2.1zm14.4 0c.9 0 1.6-.9 1.6-2.1s-.7-2.1-1.6-2.1-1.6.9-1.6 2.1.7 2.1 1.6 2.1zM12 12.6c-2.4 0-5.2 1.8-5.2 4.3 0 1.4 1.1 2.3 2.4 2.3.9 0 1.6-.4 2.8-.4s1.9.4 2.8.4c1.3 0 2.4-.9 2.4-2.3 0-2.5-2.8-4.3-5.2-4.3z"/></svg>
+          </div>
+
+          <div class="field">
+            <label for="pickupAddress">Pickup address</label>
+            <input type="text" id="pickupAddress" placeholder="12 Galle Road, Dehiwala" required />
+          </div>
+          <div class="field">
+            <label for="dropoffAddress">Drop-off address</label>
+            <input type="text" id="dropoffAddress" placeholder="Animal Clinic, Colombo 05" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="petNames">Pet name(s)</label>
+              <input type="text" id="petNames" placeholder="Biscuit" required />
+            </div>
+            <div class="field">
+              <label for="petCount">Number of pets</label>
+              <input type="number" id="petCount" min="1" max="4" value="1" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="petSize">Pet size</label>
+              <select id="petSize">
+                <option value="small">Small (cat, small dog)</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
+                <option value="extra_large">Extra large</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="clientPhone">Your WhatsApp number</label>
+              <input type="tel" id="clientPhone" placeholder="+94 77 123 4567" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="clientName">Your name</label>
+            <input type="text" id="clientName" placeholder="Full name" required />
+          </div>
+
+          <div class="field">
+            <label for="specialInstructions">Notes for the driver <span style="font-weight:400; color:var(--mauve);">(optional)</span></label>
+            <textarea id="specialInstructions" placeholder="Anxious around other pets, needs help lifting the carrier, etc."></textarea>
+          </div>
+
+          <p id="maxPetsNote" style="font-size:0.78rem; color:var(--mauve); margin: -6px 0 16px;"></p>
+
+          <button type="submit" class="btn btn-primary" id="bookSubmitBtn" style="width:100%;">Confirm booking request</button>
+          <p style="font-size:0.76rem; color:var(--mauve); text-align:center; margin-top:10px;">
+            You'll get a WhatsApp message the moment we confirm your slot.
+          </p>
+          <div id="formMsg" class="form-msg" style="display:none;"></div>
+        </form>
+
+        <div id="bookingConfirmed" style="display:none;"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">The process</span>
+        <h2>Three steps, one calm pet</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step card">
+          <span class="paw-num">1</span>
+          <h3>Pick a slot</h3>
+          <p>Choose your date, an open time, and tell us where your pet is going. Takes under a minute.</p>
+        </div>
+        <div class="how-step card">
+          <span class="paw-num">2</span>
+          <h3>Get confirmed on WhatsApp</h3>
+          <p>Our dispatcher reviews and confirms your ride — you'll get the details straight to WhatsApp.</p>
+        </div>
+        <div class="how-step card">
+          <span class="paw-num">3</span>
+          <h3>Ride, safe and on time</h3>
+          <p>Your driver arrives with a secure carrier and a calm hand. Track everything with your reference code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fleet">
+    <div class="container">
+      <div class="card vehicle-card">
+        <div class="vehicle-photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 16V8a1 1 0 0 1 1-1h9l4 4h2a1 1 0 0 1 1 1v4h-2M3 16h2m0 0a2 2 0 1 0 4 0m-4 0h9m0 0a2 2 0 1 0 4 0m-4 0h2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 7v4h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <span class="eyebrow">Currently in service</span>
+          <h3 style="margin-top:8px;">PawTaxi 01 — Toyota Hiace</h3>
+          <p style="color:var(--espresso); opacity:.8;">
+            Our founding vehicle, driven by a handler with six years of animal-care experience.
+            Air-conditioned, carrier-equipped, and limited to one booking at a time so your pet
+            always gets full attention — never shared with a stranger's ride.
+          </p>
+          <div class="vehicle-tags">
+            <span class="vehicle-tag">Air-conditioned</span>
+            <span class="vehicle-tag">Carrier included</span>
+            <span class="vehicle-tag">Up to 3 pets</span>
+            <span class="vehicle-tag">Vetted driver</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="feature-band">
+        <span class="eyebrow" style="color:var(--tan);">Why PawTaxi</span>
+        <h2>Built like a proper taxi dispatch — for pets</h2>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.2A8.5 8.5 0 1 1 21 11.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><h4>Instant WhatsApp confirmation</h4><p>No apps to install — your ride details land straight in a chat you already use.</p></div>
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><h4>Real-time slot availability</h4><p>You only ever see times the vehicle is actually free — no double-booked surprises.</p></div>
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2" stroke-linecap="round"/><circle cx="12" cy="14" r="2"/></svg>
+            <div><h4>Secure carriers, every ride</h4><p>Every vehicle in the fleet carries a fitted carrier sized to your pet.</p></div>
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 7v13M15 4v13" stroke-linecap="round"/></svg>
+            <div><h4>Trackable by reference code</h4><p>No account needed — check status anytime with the code we text you.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand">PawTaxi</div>
+      <p style="margin-top:8px; max-width:32ch;">Calm, safe, on-time rides for the pets you love.</p>
+    </div>
+    <div>
+      <p style="color:var(--cream); font-weight:600; margin-bottom:8px;">Site</p>
+      <p><a href="index.html#book">Book a ride</a></p>
+      <p><a href="status.html">Track a booking</a></p>
+    </div>
+    <div>
+      <p style="color:var(--cream); font-weight:600; margin-bottom:8px;">Dispatch</p>
+      <p><a href="admin.html">Admin dashboard</a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 PawTaxi. All rides, one happy pet.</span>
+    <span>Built with Supabase</span>
+  </div>
+</footer>
+
+<script type="module">
+  import { initBookingWidget } from "./js/booking.js";
+  initBookingWidget();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Track your booking — PawTaxi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 9.3c1 0 1.9-1.1 1.9-2.5S9.5 4.3 8.5 4.3s-1.9 1.1-1.9 2.5 .9 2.5 1.9 2.5zm7 0c1 0 1.9-1.1 1.9-2.5s-.9-2.5-1.9-2.5-1.9 1.1-1.9 2.5 .9 2.5 1.9 2.5zM4.8 13.2c.9 0 1.6-.9 1.6-2.1s-.7-2.1-1.6-2.1-1.6.9-1.6 2.1.7 2.1 1.6 2.1zm14.4 0c.9 0 1.6-.9 1.6-2.1s-.7-2.1-1.6-2.1-1.6.9-1.6 2.1.7 2.1 1.6 2.1zM12 12.6c-2.4 0-5.2 1.8-5.2 4.3 0 1.4 1.1 2.3 2.4 2.3.9 0 1.6-.4 2.8-.4s1.9.4 2.8.4c1.3 0 2.4-.9 2.4-2.3 0-2.5-2.8-4.3-5.2-4.3z"/></svg>
+      PawTaxi
+    </a>
+    <div class="nav-links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#book" class="btn btn-primary btn-sm">Book a ride</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="section" style="padding-top:48px;">
+    <div class="container" style="max-width:560px;">
+      <span class="eyebrow">Track a booking</span>
+      <h1 style="font-size:2.2rem;">Where's my ride?</h1>
+      <p style="opacity:.8; margin-bottom:28px;">Enter the reference code from your booking confirmation along with the phone number you booked with.</p>
+
+      <div class="card">
+        <form id="lookupForm">
+          <div class="field">
+            <label for="refCode">Reference code</label>
+            <input type="text" id="refCode" placeholder="e.g. A1B2C3D" style="text-transform:uppercase;" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="+94 77 123 4567" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="lookupBtn">Check status</button>
+          <div id="lookupMsg" class="form-msg" style="display:none;"></div>
+        </form>
+
+        <div id="resultBox" class="status-result" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© 2026 PawTaxi. All rides, one happy pet.</span>
+    <a href="index.html">Back home</a>
+  </div>
+</footer>
+
+<script type="module">
+  import { supabase } from "./js/supabase-client.js";
+
+  const el = (id) => document.getElementById(id);
+
+  function fmtTime(t) {
+    const [h, m] = t.split(":").map(Number);
+    const period = h >= 12 ? "PM" : "AM";
+    const hour12 = h % 12 === 0 ? 12 : h % 12;
+    return `${hour12}:${String(m).padStart(2, "0")} ${period}`;
+  }
+
+  function statusLabel(s) {
+    return { pending: "Pending confirmation", confirmed: "Confirmed", declined: "Declined",
+             cancelled: "Cancelled", completed: "Completed" }[s] || s;
+  }
+
+  async function lookup(e) {
+    e.preventDefault();
+    const btn = el("lookupBtn");
+    const msg = el("lookupMsg");
+    const resultBox = el("resultBox");
+    msg.style.display = "none";
+    resultBox.style.display = "none";
+    btn.disabled = true;
+    btn.textContent = "Checking…";
+
+    const ref = el("refCode").value.trim();
+    const phone = el("phone").value.trim();
+
+    const { data, error } = await supabase.rpc("get_booking_status", {
+      p_reference: ref,
+      p_phone: phone,
+    });
+
+    btn.disabled = false;
+    btn.textContent = "Check status";
+
+    if (error || !data || data.length === 0) {
+      msg.textContent = "We couldn't find a booking with that reference and phone number.";
+      msg.className = "form-msg error toast-anim";
+      msg.style.display = "block";
+      return;
+    }
+
+    const b = data[0];
+    resultBox.className = "status-result toast-anim";
+    resultBox.style.display = "block";
+    resultBox.innerHTML = `
+      <div class="row"><span class="k">Status</span><span class="v"><span class="status-tag status-${b.status}">${statusLabel(b.status)}</span></span></div>
+      <div class="row"><span class="k">Date</span><span class="v">${b.ride_date}</span></div>
+      <div class="row"><span class="k">Time</span><span class="v">${fmtTime(b.start_time)} – ${fmtTime(b.end_time)}</span></div>
+      <div class="row"><span class="k">Pickup</span><span class="v">${b.pickup_address}</span></div>
+      <div class="row"><span class="k">Drop-off</span><span class="v">${b.dropoff_address}</span></div>
+      <div class="row"><span class="k">Vehicle</span><span class="v">${b.vehicle_name || "—"}</span></div>
+      <div class="row"><span class="k">Driver</span><span class="v">${b.driver_name || "—"}</span></div>
+      ${b.status === "declined" && b.decline_reason ? `<div class="row"><span class="k">Reason</span><span class="v">${b.decline_reason}</span></div>` : ""}
+    `;
+  }
+
+  el("lookupForm").addEventListener("submit", lookup);
+
+  // Pre-fill from ?ref= query param
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("ref")) el("refCode").value = params.get("ref");
+</script>
+</body>
+</html>
